@@ -1,0 +1,263 @@
+<app-navebar>
+  <div class="detected-elements-page">
+    
+    <!-- Top Summary Banner Card -->
+    <div class="summary-header-card">
+      <div class="header-meta-item">
+        <div class="meta-icon-box icon-blue">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+        </div>
+        <div>
+          <span class="meta-label">Project Name</span>
+          <span class="meta-value">Commercial Complex - Phase 1</span>
+        </div>
+      </div>
+
+      <div class="header-meta-item">
+        <div class="meta-icon-box icon-red">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+        </div>
+        <div>
+          <span class="meta-label">Blueprint File</span>
+          <span class="meta-value">ground_floor_plan.pdf</span>
+        </div>
+      </div>
+
+      <div class="header-meta-item">
+        <div class="meta-icon-box icon-gray">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        </div>
+        <div>
+          <span class="meta-label">Uploaded On</span>
+          <span class="meta-value">14 Jul 2025, 10:20 AM</span>
+        </div>
+      </div>
+
+      <div class="header-meta-item">
+        <div class="meta-icon-box icon-green">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <div>
+          <span class="meta-label">Status</span>
+          <div style="margin-top: 2px;">
+            <span class="status-completed-badge">
+              <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              Completed
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Split Layout -->
+    <div class="main-split-grid">
+      
+      <!-- Left Column: Blueprint with Detected Elements -->
+      <div class="blueprint-card">
+        <h3 class="card-title">Blueprint with Detected Elements</h3>
+        
+        <div class="cad-viewport">
+          <!-- Zoom Controls -->
+          <div class="zoom-toolbar">
+            <button class="zoom-btn" (click)="zoomIn()" title="Zoom In">+</button>
+            <button class="zoom-btn" (click)="zoomOut()" title="Zoom Out">-</button>
+            <button class="zoom-btn" (click)="resetZoom()" title="Reset Zoom">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+            </button>
+          </div>
+
+          <!-- Scaled CAD Drawing Container -->
+          <div class="cad-drawing-layer" [style.transform]="'scale(' + zoomLevel + ')'">
+            <!-- Dimension Labels -->
+            <span class="dim-label dim-top">12.20</span>
+            <span class="dim-label dim-bottom">12.20</span>
+            <span class="dim-label dim-left">11.20</span>
+            <span class="dim-label dim-right">11.20</span>
+
+            <!-- Inner Partitions -->
+            <div class="cad-inner-wall-1"></div>
+            <div class="cad-inner-wall-2"></div>
+            <div class="cad-inner-wall-3"></div>
+
+            <!-- Room Overlay Boxes (#9333ea) -->
+            <div *ngIf="isCategoryVisible('Rooms')">
+              <div class="overlay-box" style="top: 14%; left: 10%; width: 28%; height: 28%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">BEDROOM</span>
+                  <span>3.6m x 4.0m</span>
+                </div>
+              </div>
+              <div class="overlay-box" style="top: 10%; left: 45%; width: 26%; height: 28%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">KITCHEN</span>
+                  <span>3.0m x 4.0m</span>
+                </div>
+              </div>
+              <div class="overlay-box" style="top: 12%; right: 4%; width: 20%; height: 24%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">BATHROOM</span>
+                  <span>2.4m x 2.0m</span>
+                </div>
+              </div>
+              <div class="overlay-box" style="top: 45%; left: 46%; width: 28%; height: 18%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">DINING AREA</span>
+                  <span>4.2m x 3.6m</span>
+                </div>
+              </div>
+              <div class="overlay-box" style="top: 60%; left: 16%; width: 30%; height: 22%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">LIVING ROOM</span>
+                  <span>5.0m x 4.8m</span>
+                </div>
+              </div>
+              <div class="overlay-box" style="bottom: 8%; right: 10%; width: 24%; height: 14%; border-color: #9333ea;">
+                <div class="overlay-room-label">
+                  <span class="overlay-room-title">VERANDAH</span>
+                  <span>5.4m x 1.8m</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Staircase Overlay (#f97316) -->
+            <div *ngIf="isCategoryVisible('Staircases')" class="overlay-box" style="top: 48%; right: 4%; width: 22%; height: 35%; border-color: #f97316; background: rgba(249, 115, 22, 0.08);">
+              <div class="overlay-room-label" style="position: absolute; bottom: 8px;">
+                <span class="overlay-room-title">STAIRCASE</span>
+                <span>2.6m x 4.0m</span>
+              </div>
+            </div>
+
+            <!-- Windows Overlay (#2563eb) -->
+            <div *ngIf="isCategoryVisible('Windows')">
+              <div class="overlay-box" style="top: -6px; left: 18%; width: 14%; height: 10px; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="top: -6px; left: 45%; width: 14%; height: 10px; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="top: -6px; right: 12%; width: 12%; height: 10px; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="top: 36%; left: -6px; width: 10px; height: 16%; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="top: 66%; left: -6px; width: 10px; height: 16%; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="bottom: -6px; left: 24%; width: 14%; height: 10px; background: #2563eb; border-color: #1d4ed8;"></div>
+              <div class="overlay-box" style="bottom: 18%; right: 4%; width: 14%; height: 10px; background: #2563eb; border-color: #1d4ed8;"></div>
+            </div>
+
+            <!-- Doors Overlay (#10b981) -->
+            <div *ngIf="isCategoryVisible('Doors')">
+              <div class="overlay-box" style="top: 18%; left: 34%; width: 28px; height: 28px; border-radius: 0 100% 0 0; border: 2px solid #10b981; border-left: none; border-bottom: none;"></div>
+              <div class="overlay-box" style="top: 44%; left: 62%; width: 28px; height: 28px; border-radius: 100% 0 0 0; border: 2px solid #10b981; border-right: none; border-bottom: none;"></div>
+              <div class="overlay-box" style="top: 48%; left: 36%; width: 28px; height: 28px; border-radius: 0 0 100% 0; border: 2px solid #10b981; border-left: none; border-top: none;"></div>
+              <div class="overlay-box" style="bottom: 14%; left: 40%; width: 28px; height: 28px; border-radius: 100% 0 0 0; border: 2px solid #10b981; border-right: none; border-bottom: none;"></div>
+            </div>
+
+            <!-- Columns Overlay (#ef4444) -->
+            <div *ngIf="isCategoryVisible('Columns')">
+              <div class="overlay-box" style="top: -5px; left: -5px; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="top: -5px; right: -5px; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="bottom: -5px; left: -5px; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="bottom: -5px; right: -5px; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="top: 48%; left: 42%; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="top: 48%; right: 35%; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+              <div class="overlay-box" style="bottom: 22%; left: 52%; width: 12px; height: 12px; background: #ef4444; border-color: #b91c1c;"></div>
+            </div>
+
+            <!-- Walls Overlay (#0d9488) -->
+            <div *ngIf="isCategoryVisible('Walls')" class="overlay-box" style="top: 0; left: 0; right: 0; bottom: 0; border: 4px solid #0d9488; pointer-events: none;"></div>
+          </div>
+
+          <!-- Confidence Pill Footer -->
+          <div class="confidence-footer">
+            <span>AI detection confidence:</span>
+            <span class="conf-pill">92%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Summary Cards & Export -->
+      <div class="right-column-stack">
+        
+        <!-- Card 1: Element Summary -->
+        <div class="summary-tiles-card">
+          <h3 class="card-title" style="margin-bottom: 16px;">Element Summary</h3>
+          
+          <div class="tiles-grid">
+            <div *ngFor="let cat of categories" class="stat-tile" [class.inactive]="!cat.visible" (click)="toggleCategory(cat)">
+              <div class="tile-icon" [style.background]="cat.iconBg" [style.color]="cat.color" [style.border-color]="cat.iconBorder">
+                <!-- Dynamic Icons -->
+                <ng-container [ngSwitch]="cat.type">
+                  <svg *ngSwitchCase="'Windows'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM12 4v16M4 12h16"></path></svg>
+                  <svg *ngSwitchCase="'Doors'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                  <svg *ngSwitchCase="'Rooms'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                  <svg *ngSwitchCase="'Staircases'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                  <svg *ngSwitchCase="'Columns'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                  <svg *ngSwitchCase="'Walls'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+                </ng-container>
+              </div>
+              <div>
+                <span class="tile-type">{{ cat.type }}</span>
+                <span class="tile-count">{{ cat.count }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="legend-section">
+            <div class="legend-title">Legend</div>
+            <div class="legend-items">
+              <div *ngFor="let cat of categories" class="legend-item" (click)="toggleCategory(cat)" [style.opacity]="cat.visible ? 1 : 0.4">
+                <div class="legend-color-box" [style.background]="cat.color"></div>
+                <span>{{ cat.type }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Detected Elements List -->
+        <div class="list-table-card">
+          <h3 class="card-title" style="margin-bottom: 16px;">Detected Elements List</h3>
+          
+          <table class="elements-table">
+            <thead>
+              <tr>
+                <th>Element Type</th>
+                <th>Count</th>
+                <th>Confidence</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cat of categories">
+                <td>
+                  <div class="type-cell">
+                    <div class="type-icon-dot" [style.background]="cat.iconBg" [style.color]="cat.color">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <span>{{ cat.type }}</span>
+                  </div>
+                </td>
+                <td style="font-weight: 700; color: #334155;">{{ cat.count }}</td>
+                <td style="font-weight: 700; color: #64748b;">{{ cat.confidence }}%</td>
+                <td>
+                  <button class="eye-btn" [class.hidden-eye]="!cat.visible" (click)="toggleCategory(cat)" [title]="cat.visible ? 'Hide Overlay' : 'Show Overlay'">
+                    <svg *ngIf="cat.visible" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    <svg *ngIf="!cat.visible" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="btn-export" (click)="exportCSV()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Export Elements (CSV)
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-bar" *ngIf="showToast">
+    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span>{{ toastMessage }}</span>
+  </div>
+</app-navebar>
